@@ -12,6 +12,8 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./assets/results_dashboard.css?v=20260618d" />
+    <link rel="stylesheet" href="./assets/theme.css" />
+    <script src="./assets/theme.js"></script>
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -130,7 +132,12 @@
             </div>
           </div>
 
-          <div class="table-summary" id="table-summary"></div>
+          <div class="table-summary" id="table-summary" role="status" aria-live="polite"></div>
+          <div class="export-actions" role="group" aria-label="Export visible unlocked rows">
+            <button type="button" data-export="csv">Export CSV</button>
+            <button type="button" data-export="json">Export JSON</button>
+            <button type="button" data-export="print">Print</button>
+          </div>
           <div class="comparison-panel" id="comparison-panel" hidden></div>
 
           <div class="table-wrap">
@@ -206,6 +213,7 @@
         "publicMode": true
 };
     </script>
+    <script src="./assets/results_export.js"></script>
     <script src="./assets/results_dashboard.js?v=20260618d"></script>
   </body>
 </html>

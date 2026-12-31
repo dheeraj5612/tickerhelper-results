@@ -43,6 +43,7 @@
     compareTournamentId: config.compareTournament || "",
     stage: config.defaultStage,
     rows: [],
+    visibleRows: [],
     stageData: null,
     overview: null,
     query: "",
@@ -344,6 +345,7 @@
         })
       : state.rows.slice();
     const rows = sortRows(filteredRows);
+    state.visibleRows = rows;
 
     renderSummary(rows);
     updateSortUi();
@@ -816,6 +818,22 @@
   function renderStageError(error) {
     els.body.innerHTML = `<tr><td colspan="6">${escapeHtml(error)}</td></tr>`;
   }
+
+  document.querySelectorAll("[data-export]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const kind = button.dataset.export;
+      if (kind === "print") {
+        window.print();
+        return;
+      }
+      const text = kind === "csv" ? window.ResultsExport.toCsv(state.visibleRows) : window.ResultsExport.toJson(state.visibleRows);
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(new Blob([text], { type: kind === "csv" ? "text/csv;charset=utf-8" : "application/json" }));
+      link.download = `scarcity-screen.${kind}`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 0);
+    });
+  });
 
   applyDensity(state.density);
   updateSortUi();

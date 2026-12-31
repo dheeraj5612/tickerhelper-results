@@ -1,0 +1,45 @@
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #f8f5ee;
+  --paper-2: #f1ecdf;
+  --paper-3: #e8e1cf;
+  --ink: #0e1c33;
+  --ink-2: #1f2f4a;
+  --ink-3: #3a4a66;
+  --ink-mute: #56647d;
+  --rule: rgba(92, 68, 24, 0.38);
+  --rule-soft: rgba(92, 68, 24, 0.22);
+  --rule-hair: rgba(92, 68, 24, 0.14);
+  --oxblood: #8f4523;
+  --oxblood-2: #7a3718;
+  --jade: #1f6a49;
+  --brass: #70541a;
+  --plum: #4f429c;
+  --signal: #70541a;
+  --shadow-deep: 4px 4px 0 rgba(14, 28, 51, 0.12);
+}
+:root[data-theme="light"] body { background: var(--paper); color: var(--ink); }
+:root[data-theme="light"] .grain { display: none; }
+.theme-toggle {
+  position: fixed; right: 16px; bottom: 16px; z-index: 20;
+  padding: 8px 14px; font: inherit; font-size: 13px; cursor: pointer;
+  color: var(--ink); background: var(--paper-2); border: 1px solid var(--rule);
+}
+.export-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.export-actions button {
+  padding: 6px 12px; font: inherit; font-size: 12px; cursor: pointer;
+  color: var(--ink); background: transparent; border: 1px solid var(--rule);
+}
+.theme-toggle:focus-visible, .export-actions button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+@media print {
+  :root, :root[data-theme] {
+    color-scheme: light;
+    --paper: #fff; --paper-2: #fff; --paper-3: #fff; --ink: #000; --ink-2: #111; --ink-3: #222; --ink-mute: #444;
+    --rule: #999; --rule-soft: #bbb; --rule-hair: #ccc; --brass: #000; --oxblood: #000; --jade: #000; --plum: #000;
+  }
+  body { background: #fff !important; color: #000 !important; }
+  .theme-toggle, .export-actions, .rail, .tape, .grain, .toolbar, .drawer, .drawer-backdrop, .action-link { display: none !important; }
+  .app-shell { display: block !important; }
+  .table-wrap { overflow: visible !important; max-height: none !important; }
+  tr { break-inside: avoid; }
+}
